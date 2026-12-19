@@ -7,6 +7,10 @@ func _initialize() -> void:
 	call_deferred("_run")
 
 func _run() -> void:
+	var track := preload("gmorn_subtitle_track.gd").new([{"start": 1, "end": 2}, {"start": 4, "end": 6}], [1, 4])
+	assert(track.cue_at(0) == -1 and track.cue_at(2) == 0 and track.cue_at(3) == -1)
+	assert(track.cue_at(5) == 1 and track.cue_at(7) == -1 and track.cue_at(1) == 0)
+	assert(track.next_chapter(1, 6) == 4 and track.next_chapter(4, 6) == 6)
 	var texture := GradientTexture2D.new()
 	texture.width = 100
 	texture.height = 200
